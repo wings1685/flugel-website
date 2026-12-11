@@ -3,8 +3,7 @@ import { A } from "@solidjs/router";
 import { propsClass } from "@/_global/lib/utils";
 import { Section } from "./";
 import { Icon } from "../Utils";
-import type { DeepGuard } from "@/_global/types/types";
-import type { AsDiv, AsSection, AsLink } from "@/_global/types/components";
+import type { DeepGuard, DomAttributes } from "@/_global/types/types";
 import type { ComponentProps } from "solid-js";
 import "./Glass.sass";
 
@@ -12,10 +11,15 @@ type IconProps = Pick<ComponentProps<typeof Icon>, 'type'>;
 type Props = {
 	mini?: boolean;
 	isDark?: boolean;
-} & ( | AsDiv | AsSection | ( AsLink & {
+} & ((DomAttributes['div'] & {
+	as?: 'div';
+}) | (DomAttributes['section'] & {
+	as: 'section';
+}) | (DomAttributes['a'] & {
+	as: 'a';
 	href: string;
 	icon?: IconProps['type'];
-}) );
+}));
 
 export default function Glass(props: DeepGuard<Props>) {
 	const as = props.as === 'section' ? Section : props.as || 'div';

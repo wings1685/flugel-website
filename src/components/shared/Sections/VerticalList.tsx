@@ -1,9 +1,8 @@
 import { propsClass } from "@/_global/lib/utils";
-import type { UListAttributes } from "@/_global/types/components";
-import type { DeepGuard } from "@/_global/types/types";
+import type { DeepGuard, DomAttributes } from "@/_global/types/types";
 import "./VerticalList.sass";
 
-export default function VerticalList(props: DeepGuard<UListAttributes>) {
+export default function VerticalList(props: DeepGuard<DomAttributes['ul']>) {
 	return (
 		<ul { ...props } class="vertical_list" classList={ propsClass(props) }>
 			{ props.children }

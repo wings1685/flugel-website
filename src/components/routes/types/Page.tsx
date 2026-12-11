@@ -14,8 +14,8 @@ export default function Page() {
 	const [ glassCodeDeepGuard, setGlassCodeDeepGuard ] = createSignal<string>(codesDeepGuard.glass);
 
 	const [ iconCodeProps, setIconCodeProps ] = createSignal<string>(codesProps.icon);
-	const [ pageTitleCodeProps, setPageTitleCodeProps ] = createSignal<string>(codesProps.pageTitle);
 	const [ typesCodeProps, setTypesCodeProps ] = createSignal<string>(codesProps.types);
+	const [ pageTitleCodeProps, setPageTitleCodeProps ] = createSignal<string>(codesProps.pageTitle);
 	const [ groupCodeProps, setGroupCodeProps ] = createSignal<string>(codesProps.group);
 
 	const [ glassCodeExclude, setGlassCodeExclude ] = createSignal<string>(codesExclude.glass);
@@ -28,10 +28,10 @@ export default function Page() {
 
 		const iconProps = await getHighlightedCode(unescapeTag(codesProps.icon));
 		setIconCodeProps(iconProps);
-		const pageTitleProps = await getHighlightedCode(unescapeTag(codesProps.pageTitle));
-		setPageTitleCodeProps(pageTitleProps);
 		const typesProps = await getHighlightedCode(codesProps.types);
 		setTypesCodeProps(typesProps);
+		const pageTitleProps = await getHighlightedCode(unescapeTag(codesProps.pageTitle));
+		setPageTitleCodeProps(pageTitleProps);
 		const groupProps = await getHighlightedCode(codesProps.group);
 		setGroupCodeProps(groupProps);
 

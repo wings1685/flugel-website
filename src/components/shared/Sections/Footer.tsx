@@ -4,7 +4,10 @@ import { Glass, Group } from "./";
 
 export default function Footer() {
 	const [ year, setYear ] = createSignal<number>(2026);
-	onMount(() => setYear((new Date()).getFullYear()));
+
+	onMount(() => {
+		setYear((new Date()).getFullYear());
+	});
 
 	return (
 		<footer>
