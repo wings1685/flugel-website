@@ -7,7 +7,9 @@ import "./Header.sass";
 export default function Header() {
 	const { navOpened, setNavOpened } = useStore('navOpened');
 
-	const page = createMemo(() => useLocation().pathname.replace(/\//g, '') || 'top');
+	const loc = useLocation();
+
+	const page = createMemo(() => loc.pathname.replace(/\//g, '') || 'top');
 
 	const handleClick = () => {
 		setNavOpened(false);
