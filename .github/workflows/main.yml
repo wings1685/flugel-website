@@ -50,7 +50,7 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build
+        run: npm run build && cp .output/public/404/index.html .output/public/404.html
 
       # 3. 生成された dist/ を Cloudflare へ転送
       - name: Deploy to Cloudflare Workers
